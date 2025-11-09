@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observer - Accelerometer Visualizer</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="observer-body">
+    <div class="observer-container">
+        <div class="observer-header">
+            <a href="/" class="back-button">← Back</a>
+            <h2>Observer</h2>
+            <div class="connection-status" id="connectionStatus">
+                <div class="status-dot"></div>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </div>
+
+        <div class="acceleration-indicator" id="accelIndicator">
+            <div class="accel-value" id="accelValue">0.00 m/s²</div>
+            <div class="accel-label">Acceleration Magnitude</div>
+        </div>
+
+        <canvas id="positionCanvas"></canvas>
+
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="info-label">Position X:</span>
+                <span class="info-value" id="posX">0.00 m</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Position Y:</span>
+                <span class="info-value" id="posY">0.00 m</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/error-reporter.js"></script>
+    <script src="/js/observer.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Landing page */
+.container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* QR Code section */
+.qr-section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.qr-instruction {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    margin-bottom: 15px;
+}
+
+#qrImage {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.qr-loading {
+    color: #999;
+    font-size: 1rem;
+}
+
+.qr-url {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+    word-break: break-all;
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.btn-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.btn-description {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.btn-record {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-record .btn-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-observe {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.btn-observe .btn-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-stop {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+}
+
+/* Recorder page */
+.recorder-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.back-button {
+    display: inline-block;
+    color: #667eea;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.back-button:hover {
+    color: #764ba2;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: #999;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.status-indicator.recording .status-dot {
+    background: #4CAF50;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.controls {
+    margin: 20px 0;
+}
+
+.settings {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.settings label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.sample-rate-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.sample-rate-control input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+}
+
+.sample-rate-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+}
+
+.sample-rate-control input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    border: none;
+}
+
+#sampleRateValue {
+    font-weight: bold;
+    color: #667eea;
+    min-width: 60px;
+}
+
+.help-text {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.data-display {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.data-display h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.data-values {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+
+.data-item {
+    text-align: center;
+}
+
+.data-label {
+    font-weight: bold;
+    color: #667eea;
+    margin-right: 5px;
+}
+
+.data-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.data-unit {
+    font-size: 0.9rem;
+    color: #666;
+    margin-left: 5px;
+}
+
+.magnitude {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.error-message {
+    background: #ffebee;
+    color: #c62828;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border-left: 4px solid #c62828;
+}
+
+/* Observer page */
+.observer-body {
+    padding: 0;
+    margin: 0;
+    background: #1a1a1a;
+}
+
+.observer-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.observer-header {
+    background: #2a2a2a;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.observer-header .back-button {
+    color: #4CAF50;
+}
+
+.observer-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.connection-status .status-dot {
+    background: #666;
+}
+
+.connection-status.connected .status-dot {
+    background: #4CAF50;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.acceleration-indicator {
+    background: #4CAF50;
+    padding: 20px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.accel-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.accel-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 5px;
+}
+
+#positionCanvas {
+    flex: 1;
+    background: #1a1a1a;
+    display: block;
+}
+
+.info-panel {
+    background: #2a2a2a;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-around;
+    color: white;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.info-item {
+    display: flex;
+    gap: 10px;
+}
+
+.info-label {
+    color: #888;
+}
+
+.info-value {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .btn-text {
+        font-size: 1.2rem;
+    }
+
+    .recorder-container {
+        padding: 20px;
+    }
+
+    .data-values {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .observer-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .accel-value {
+        font-size: 1.5rem;
+    }
+
+    .info-panel {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .observer-header,
+    .acceleration-indicator,
+    .info-panel {
+        padding: 10px 15px;
+    }
+
+    .accel-value {
+        font-size: 1.3rem;
+    }
+
+    .observer-header h2 {
+        font-size: 1rem;
+    }
+}

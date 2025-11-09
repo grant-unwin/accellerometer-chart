@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accelerometer Visualizer</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Accelerometer Visualizer</h1>
+        <p class="subtitle">Choose your role</p>
+
+        <div class="qr-section" id="qrSection">
+            <p class="qr-instruction">Scan with your mobile device:</p>
+            <div class="qr-container">
+                <img id="qrImage" alt="QR Code" style="display: none;">
+                <div id="qrLoading" class="qr-loading">Loading QR code...</div>
+            </div>
+            <p class="qr-url" id="qrUrl"></p>
+        </div>
+
+        <div class="button-container">
+            <a href="/recorder.html" class="btn btn-record">
+                <span class="btn-icon">📱</span>
+                <span class="btn-text">RECORD</span>
+                <span class="btn-description">Capture accelerometer data</span>
+            </a>
+
+            <a href="/observer.html" class="btn btn-observe">
+                <span class="btn-icon">📊</span>
+                <span class="btn-text">OBSERVE</span>
+                <span class="btn-description">View real-time data</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="/js/error-reporter.js"></script>
+    <script>
+        // Fetch and display QR code
+        async function loadQRCode() {
+            try {
+                const response = await fetch('/api/qrcode');
+                const data = await response.json();
+
+                const qrImage = document.getElementById('qrImage');
+                const qrLoading = document.getElementById('qrLoading');
+                const qrUrl = document.getElementById('qrUrl');
+
+                qrImage.src = data.qrcode;
+                qrImage.style.display = 'block';
+                qrLoading.style.display = 'none';
+                qrUrl.textContent = data.url;
+            } catch (error) {
+                console.error('Error loading QR code:', error);
+                document.getElementById('qrLoading').textContent = 'Failed to load QR code';
+            }
+        }
+
+        // Load QR code when page loads
+        loadQRCode();
+    </script>
+</body>
+</html>

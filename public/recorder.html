@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recorder - Accelerometer Visualizer</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="recorder-container">
+        <a href="/" class="back-button">← Back</a>
+
+        <h1>Recording Device</h1>
+
+        <div class="status-indicator" id="status">
+            <div class="status-dot"></div>
+            <span id="statusText">Not Recording</span>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-record">Start Recording</button>
+            <button id="stopBtn" class="btn btn-stop" style="display: none;">Stop Recording</button>
+        </div>
+
+        <div class="settings">
+            <label for="sampleRate">Sample Rate (samples/second):</label>
+            <div class="sample-rate-control">
+                <input type="range" id="sampleRate" min="10" max="100" value="100" step="10">
+                <span id="sampleRateValue">100 Hz</span>
+            </div>
+            <p class="help-text">Default: 100 Hz (1 sample per 10ms)</p>
+        </div>
+
+        <div class="data-display">
+            <h3>Current Acceleration</h3>
+            <div class="data-values">
+                <div class="data-item">
+                    <span class="data-label">X:</span>
+                    <span class="data-value" id="accelX">0.00</span>
+                    <span class="data-unit">m/s²</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Y:</span>
+                    <span class="data-value" id="accelY">0.00</span>
+                    <span class="data-unit">m/s²</span>
+                </div>
+                <div class="data-item">
+                    <span class="data-label">Z:</span>
+                    <span class="data-value" id="accelZ">0.00</span>
+                    <span class="data-unit">m/s²</span>
+                </div>
+            </div>
+            <div class="magnitude">
+                <span class="data-label">Magnitude:</span>
+                <span class="data-value" id="magnitude">0.00</span>
+                <span class="data-unit">m/s²</span>
+            </div>
+        </div>
+
+        <div id="permissionError" class="error-message" style="display: none;"></div>
+    </div>
+
+    <script src="/js/error-reporter.js"></script>
+    <script src="/js/recorder.js"></script>
+</body>
+</html>

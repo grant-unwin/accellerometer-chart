@@ -1,0 +1,28 @@
+{
+  "name": "accelerometer-visualizer",
+  "version": "1.0.0",
+  "description": "Real-time accelerometer data visualization over WebSocket",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:ngrok": "node start-with-ngrok.js"
+  },
+  "keywords": [
+    "accelerometer",
+    "websocket",
+    "real-time",
+    "visualization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "local-ip": "^2.0.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "ngrok": "^5.0.0-beta.2"
+  }
+}

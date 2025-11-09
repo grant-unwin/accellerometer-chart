@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+NGROK_SETUP.md
+.env
+.DS_Store
+*.md
+setup-firewall.bat
+start-with-ngrok.js
